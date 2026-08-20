@@ -1,0 +1,14 @@
+Django==5.2.5
+djangorestframework==3.16.1
+celery==5.5.3
+redis==6.4.0
+psycopg[binary]==3.2.9
+cryptography==45.0.6
+httpx==0.28.1
+openpyxl==3.1.5
+gunicorn==23.0.0
+playwright==1.54.0
+whitenoise==6.9.0
+pytest==8.4.1
+pytest-django==4.11.1
+ruff==0.12.9

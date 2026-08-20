@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}盘舟 · 网盘调度台{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'driveops/app.css' %}">
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="/" aria-label="盘舟首页"><span class="brand-mark">舟</span><span>盘舟<small>PANVAULT</small></span></a>
+      <nav aria-label="主导航">
+        <a class="active" href="#overview">调度总览</a>
+        <a href="#transfers">转存队列</a>
+        <a href="#monitors">目录监控</a>
+        <a href="#duplicates">同名清理</a>
+        <a href="/api/v1/">开放 API</a>
+      </nav>
+      <div class="rail-foot">
+        <span class="signal"><i></i> 服务在线</span>
+        <span>{{ request.user.username }}</span>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button">退出</button></form>
+      </div>
+    </aside>
+    <main>{% block content %}{% endblock %}</main>
+  </div>
+</body>
+</html>

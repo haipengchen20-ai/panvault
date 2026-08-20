@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="mast" id="overview"><div><p class="eyebrow">HOURLY DRIVE WATCH</p><h1>文件在流动，<br><span>秩序留在这里。</span></h1></div><a class="primary" href="/api/v1/oauth/baidu/start/">＋ 绑定百度网盘</a></header>
+
+<section class="metrics" aria-label="运行概览">
+  <article><span>全部转存</span><strong>{{ transfer_count|stringformat:"03d" }}</strong><small>累计任务</small></article>
+  <article><span>航行中</span><strong>{{ pending_count|stringformat:"03d" }}</strong><small>等待或处理中</small></article>
+  <article class="alert"><span>同名组</span><strong>{{ duplicate_count|stringformat:"03d" }}</strong><small>等待人工判断</small></article>
+</section>
+
+<section class="workspace" id="transfers">
+  <div class="section-head"><div><p class="eyebrow">TRANSFER QUEUE</p><h2>转存队列</h2></div><a href="/api/v1/transfers/">查看 JSON API ↗</a></div>
+  <div class="track"><span>接收</span><i></i><span>校验</span><i></i><span>转存</span><i></i><span>复核</span></div>
+  <div class="table-wrap"><table><thead><tr><th>任务</th><th>目标航道</th><th>状态</th><th>发起时间</th></tr></thead><tbody>
+  {% for task in transfers %}<tr><td><b>#{{ task.id|stringformat:"05d" }}</b><small>{{ task.target_name|default:"保留原名" }}</small></td><td><code>/{{ task.target_directory }}</code></td><td><span class="status status-{{ task.status }}">{{ task.get_status_display }}</span></td><td>{{ task.created_at|date:"m-d H:i" }}</td></tr>{% empty %}<tr><td colspan="4" class="empty">还没有转存任务。绑定网盘后，通过网页或 API 创建第一条任务。</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+
+<div class="split">
+<section class="workspace" id="monitors"><div class="section-head"><div><p class="eyebrow">MONITOR RULES</p><h2>监控航标</h2></div></div>
+{% for rule in monitor_rules %}<article class="rule"><div><b>{{ rule.name }}</b><code>{{ rule.root_path }}</code></div><span>{{ rule.get_scope_display }} · {% if rule.recursive %}递归{% else %}单层{% endif %}</span><small>{% if rule.stale %}数据已过期{% elif rule.last_success_at %}{{ rule.last_success_at|timesince }}前扫描{% else %}等待首次扫描{% endif %}</small></article>{% empty %}<p class="empty">尚未设置监控目录。</p>{% endfor %}
+</section>
+<section class="workspace danger-zone" id="duplicates"><div class="section-head"><div><p class="eyebrow">DUPLICATE WATCH</p><h2>同名清理</h2></div><span class="experimental">全盘删除为实验功能</span></div>
+{% for group in duplicate_groups %}<article class="duplicate"><b>{{ group.normalized_name }}</b><span>{{ group.items|length }} 个位置 · {{ group.item_type }}</span><ol>{% for item in group.items %}<li><code>{{ item.path }}</code><time>{{ item.source_time|date:"Y-m-d H:i" }}</time></li>{% endfor %}</ol></article>{% empty %}<p class="empty">当前没有发现同名项目。</p>{% endfor %}
+</section></div>
+{% endblock %}

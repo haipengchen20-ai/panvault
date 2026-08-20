@@ -1,0 +1,19 @@
+{
+  "timeZone": "Asia/Shanghai",
+  "sharePeriodDays": 0,
+  "stateDirectory": "run-state",
+  "branches": [
+    {
+      "id": "pc-games",
+      "label": "电脑游戏",
+      "parentDirectory": "电脑游戏更新合集",
+      "suffix": "电脑游戏合集（内存不够？新用户用手机版保存领1TB内存）"
+    },
+    {
+      "id": "switch-games",
+      "label": "Switch游戏",
+      "parentDirectory": "Switch游戏更新合集",
+      "suffix": "Switch游戏合集（内存不够？新用户用手机版保存领1TB内存）"
+    }
+  ]
+}

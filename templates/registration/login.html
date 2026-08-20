@@ -1,0 +1,3 @@
+{% load static %}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 · 盘舟</title><link rel="stylesheet" href="{% static 'driveops/app.css' %}"></head>
+<body class="login-page"><section class="login-card"><div class="brand"><span class="brand-mark">舟</span><span>盘舟<small>PANVAULT</small></span></div><p class="eyebrow">PRIVATE DRIVE OPERATIONS</p><h1>让每一次转存<br>都有航迹可循。</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="primary" type="submit">进入调度台</button></form><p class="muted">仅限受邀成员。百度凭据不会写入代码仓库。</p></section></body></html>

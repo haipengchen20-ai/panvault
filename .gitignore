@@ -1,0 +1,49 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+
+# Runtime data
+db.sqlite3
+media/
+staticfiles/*
+!staticfiles/.gitkeep
+run-state/
+logs/
+browser-profiles/
+screenshots/
+backups/
+
+# User workbooks and generated artifacts
+*.xlsx
+*.xls
+outputs/
+.artifact-work/
+.firecrawl/
+*.png
+inspect_transfer_workbook.mjs
+update_transfer_workbook.mjs
+
+# JavaScript dependencies and editor files
+node_modules/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local planning memory (contains operational context)
+task_plan.md
+findings.md
+progress.md
