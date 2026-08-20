@@ -105,3 +105,26 @@ def test_oauth_start_uses_state_and_configured_https_callback(settings):
     assert response.status_code == 200
     assert "state=" in response.json()["authorization_url"]
     assert "redirect_uri=https%3A%2F%2Fpan.example.com" in response.json()["authorization_url"]
+
+
+def test_oauth_start_redirects_browser_to_baidu(settings):
+    settings.BAIDU_CLIENT_ID = "client-id"
+    settings.BAIDU_REDIRECT_URI = "https://pan.example.com/api/v1/oauth/baidu/callback/"
+    _, client = authenticated_client()
+
+    response = client.get("/api/v1/oauth/baidu/start/", HTTP_ACCEPT="text/html")
+
+    assert response.status_code == 302
+    assert response["Location"].startswith("https://openapi.baidu.com/oauth/2.0/authorize?")
+    assert "state=" in response["Location"]
+
+
+def test_unconfigured_oauth_returns_browser_to_dashboard(settings):
+    settings.BAIDU_CLIENT_ID = ""
+    settings.BAIDU_REDIRECT_URI = ""
+    _, client = authenticated_client()
+
+    response = client.get("/api/v1/oauth/baidu/start/", HTTP_ACCEPT="text/html")
+
+    assert response.status_code == 302
+    assert response["Location"] == "/"

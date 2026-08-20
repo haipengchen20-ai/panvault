@@ -7,8 +7,9 @@ import httpx
 from io import BytesIO
 from openpyxl import Workbook
 from django.conf import settings
+from django.contrib import messages
 from django.core.exceptions import ValidationError
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, redirect
 from django.http import HttpResponse
 from rest_framework import viewsets
 from rest_framework.decorators import action
@@ -174,12 +175,19 @@ class ImportBatchViewSet(viewsets.ReadOnlyModelViewSet):
 
 class BaiduOAuthStartView(APIView):
     def get(self, request):
+        browser_request = request.accepted_renderer.media_type == "text/html"
         if not settings.BAIDU_CLIENT_ID or not settings.BAIDU_REDIRECT_URI.startswith("https://"):
+            if browser_request:
+                messages.error(request._request, "百度网盘尚未配置：请先设置 App Key、Secret Key 和 HTTPS 回调地址。")
+                return redirect("dashboard")
             return Response({"detail": "百度 OAuth 尚未配置 HTTPS 回调"}, status=503)
         state = secrets.token_urlsafe(32)
         request.session["baidu_oauth_state"] = state
         query = urlencode({"response_type": "code", "client_id": settings.BAIDU_CLIENT_ID, "redirect_uri": settings.BAIDU_REDIRECT_URI, "scope": "basic,netdisk", "display": "page", "state": state})
-        return Response({"authorization_url": f"https://openapi.baidu.com/oauth/2.0/authorize?{query}"})
+        authorization_url = f"https://openapi.baidu.com/oauth/2.0/authorize?{query}"
+        if browser_request:
+            return redirect(authorization_url)
+        return Response({"authorization_url": authorization_url})
 
 
 class BaiduOAuthCallbackView(APIView):

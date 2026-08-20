@@ -17,7 +17,7 @@
         <a href="#transfers">转存队列</a>
         <a href="#monitors">目录监控</a>
         <a href="#duplicates">同名清理</a>
-        <a href="/api/v1/">开放 API</a>
+        {% if request.user.is_staff %}<a href="/api/v1/">开发者 API</a>{% endif %}
       </nav>
       <div class="rail-foot">
         <span class="signal"><i></i> 服务在线</span>
@@ -25,7 +25,10 @@
         <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button">退出</button></form>
       </div>
     </aside>
-    <main>{% block content %}{% endblock %}</main>
+    <main>
+      {% if messages %}<div class="flash-stack">{% for message in messages %}<div class="flash {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+      {% block content %}{% endblock %}
+    </main>
   </div>
 </body>
 </html>
